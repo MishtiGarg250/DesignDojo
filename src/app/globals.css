@@ -71,3 +71,34 @@
 .prose :not(pre) > code::after {
   content: "";
 }
+
+/* React Flow theme integration */
+.react-flow__controls button {
+  background-color: var(--surface) !important;
+  color: var(--fg) !important;
+  border-bottom-color: var(--border) !important;
+}
+
+.react-flow__controls button:hover {
+  background-color: var(--surface-muted) !important;
+}
+
+.react-flow__minimap {
+  background-color: var(--surface) !important;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+}
+
+.react-flow__edge-textbg {
+  fill: var(--surface) !important;
+}
+
+.react-flow__edge-text {
+  fill: var(--fg-muted) !important;
+  font-size: 10px;
+}
+
+.react-flow__attribution {
+  background-color: transparent !important;
+  color: var(--fg-muted) !important;
+}

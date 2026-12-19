@@ -1,19 +1,30 @@
 import type { Metadata } from "next";
-import { Network } from "lucide-react";
+import { auth } from "@/lib/auth/auth";
+import { listBoardTemplates, listUserBoards } from "@/server/services/board.service";
+import { BoardsHub } from "@/components/board/boards-hub";
 
 export const metadata: Metadata = {
   title: "HLD Board",
+  description: "Design and review distributed system architectures with React Flow.",
 };
 
-export default function BoardPlaceholderPage() {
+export const dynamic = "force-dynamic";
+
+export default async function BoardPage() {
+  const session = await auth();
+  const templates = await listBoardTemplates();
+  const boards = session?.user?.id ? await listUserBoards(session.user.id) : [];
+
   return (
-    <div className="mx-auto max-w-xl rounded-2xl border border-dashed border-border bg-surface p-8 text-center">
-      <Network className="mx-auto mb-3 h-10 w-10 text-accent" aria-hidden="true" />
-      <h1 className="text-2xl font-bold text-fg">HLD Architecture Board</h1>
-      <p className="mt-2 text-sm text-fg-muted">
-        Coming in <strong>Phase 2</strong>: drag-and-drop React Flow canvas with 11 system design
-        components, notes, 3 starter templates, share links, and live 6-rule design review.
-      </p>
-    </div>
+    <BoardsHub
+      templates={templates.map((t) => ({
+        key: t.key,
+        title: t.title,
+        description: t.description,
+        difficulty: t.difficulty,
+      }))}
+      initialBoards={boards}
+      isAuthenticated={Boolean(session?.user?.id)}
+    />
   );
 }

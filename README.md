@@ -16,7 +16,7 @@ Core loop: **Learn → Draw → Drill → Earn XP**.
 
 ## Build Status
 - [x] **Phase 1 — Foundation:** Repo setup, Docker Compose (Postgres + Redis), Prisma schema, Auth.js v5, 8 HLD + 8 LLD MDX lessons, one-time server-side `+20 XP` lesson completion, timezone-safe streak math, Progress page, unit tests, and Phase 1 E2E test.
-- [ ] **Phase 2 — HLD Board**
+- [x] **Phase 2 — HLD Board:** React Flow canvas, 11 system components + sticky notes, drag-and-drop & keyboard connect mode, node inspector (`replicas`/`shards`), 3 templates, Postgres save/load, share links + fork, live & server-verified 6-rule design review (`+25 XP` once), unit tests, and Phase 2 E2E test.
 - [ ] **Phase 3 — LLD Quizzes & Gamification**
 - [ ] **Phase 4 — Refactor Challenges**
 - [ ] **Phase 5 — Polish**
