@@ -7,9 +7,7 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// ---------------------------------------------------------------------------
-// Auth.js v5 (Prisma Adapter) + DesignDojo User Profile & Gamification State
-// ---------------------------------------------------------------------------
+
 
 model User {
   id             String    @id @default(cuid())
@@ -73,9 +71,6 @@ model VerificationToken {
   @@unique([identifier, token])
 }
 
-// ---------------------------------------------------------------------------
-// Learn Module (HLD & LLD Lessons)
-// ---------------------------------------------------------------------------
 
 enum Track {
   HLD
@@ -109,9 +104,6 @@ model LessonProgress {
   @@index([userId])
 }
 
-// ---------------------------------------------------------------------------
-// Gamification (One-Time Server-Side XP Ledger & Badges)
-// ---------------------------------------------------------------------------
 
 enum XpSourceType {
   LESSON_COMPLETE
@@ -132,7 +124,6 @@ model XpEvent {
 
   user User @relation(fields: [userId], references: [id], onDelete: Cascade)
 
-  // Database-level idempotency: each reward can only ever be granted once.
   @@unique([userId, sourceType, sourceId])
   @@index([userId, createdAt])
   @@index([localDate])
@@ -159,9 +150,6 @@ model UserBadge {
   @@unique([userId, badgeId])
 }
 
-// ---------------------------------------------------------------------------
-// HLD Board Module (Phase 2)
-// ---------------------------------------------------------------------------
 
 model Board {
   id          String   @id @default(cuid())
@@ -190,9 +178,6 @@ model BoardTemplate {
   order       Int
 }
 
-// ---------------------------------------------------------------------------
-// LLD Dojo Module (Phases 3 & 4)
-// ---------------------------------------------------------------------------
 
 model QuizQuestion {
   id           String        @id @default(cuid())
@@ -274,10 +259,6 @@ model RefactorSubmission {
 
   @@index([userId, challengeId])
 }
-
-// ---------------------------------------------------------------------------
-// Analytics (Phase 5)
-// ---------------------------------------------------------------------------
 
 model AnalyticsEvent {
   id        String   @id @default(cuid())

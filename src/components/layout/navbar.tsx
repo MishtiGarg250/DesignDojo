@@ -35,14 +35,14 @@ export function Navbar({ initialStats }: { initialStats: NavStats | null }) {
   const isAuthenticated = status === "authenticated" && Boolean(session?.user);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-surface/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-border bg-bg/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-4">
         <div className="flex items-center gap-6">
           <Link
             href="/"
-            className="flex items-center gap-2 font-bold tracking-tight text-fg"
+            className="flex items-center gap-2.5 font-semibold tracking-tight text-fg"
           >
-            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-accent text-accent-fg">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-orange-300">
               <Blocks className="h-4 w-4" aria-hidden="true" />
             </span>
             <span>DesignDojo</span>
@@ -57,8 +57,8 @@ export function Navbar({ initialStats }: { initialStats: NavStats | null }) {
                   href={link.href}
                   className={`rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                     active
-                      ? "bg-surface-muted text-fg"
-                      : "text-fg-muted hover:bg-surface-muted hover:text-fg"
+                      ? "bg-white/[0.07] text-fg"
+                      : "text-fg-muted hover:bg-white/[0.04] hover:text-fg"
                   }`}
                 >
                   {link.label}
