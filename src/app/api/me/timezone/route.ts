@@ -1,8 +1,8 @@
 import { NextResponse } from "next/server";
 import { z } from "zod";
-import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/db";
-import { isValidTimeZone } from "@/domain/streak";
+import { auth } from "@/lib/auth/auth";
+import { prisma } from "@/lib/db/prisma";
+import { isValidTimeZone } from "@/domain/gamification/streak";
 
 const timezoneBodySchema = z.object({
   timezone: z.string().min(1).max(64),

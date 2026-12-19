@@ -16,7 +16,7 @@ resources:
     kind: "docs"
 ---
 
-The **Singleton** pattern restricts a class to a single instance and exposes a global access point to it. In fact, DesignDojo uses this exact pattern in `src/lib/db.ts` so hot reloads in development don't exhaust PostgreSQL connections.
+The **Singleton** pattern restricts a class to a single instance and exposes a global access point to it. In fact, DesignDojo uses this exact pattern in `src/lib/db/prisma.ts` so hot reloads in development don't exhaust PostgreSQL connections.
 
 ## Good Uses
 - Database connection pools and Redis clients.

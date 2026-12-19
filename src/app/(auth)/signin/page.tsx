@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { redirect } from "next/navigation";
-import { auth } from "@/lib/auth";
-import { isDevAuthEnabled } from "@/lib/env";
+import { auth } from "@/lib/auth/auth";
+import { isDevAuthEnabled } from "@/lib/config/env";
 import { SignInForm } from "@/components/auth/signin-form";
 
 export const metadata: Metadata = {

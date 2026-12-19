@@ -6,7 +6,7 @@ import {
   getActiveStreak,
   isValidTimeZone,
   normalizeTimeZone,
-} from "@/domain/streak";
+} from "@/domain/gamification/streak";
 
 describe("Timezone-safe streak calculations", () => {
   it("validates IANA timezones safely", () => {

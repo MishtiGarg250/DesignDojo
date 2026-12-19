@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Blocks, CheckCircle2, Clock, Network } from "lucide-react";
-import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/db";
-import { getLessonMetaList, type LessonFrontmatter } from "@/lib/mdx";
+import { auth } from "@/lib/auth/auth";
+import { prisma } from "@/lib/db/prisma";
+import { getLessonMetaList, type LessonFrontmatter } from "@/lib/content/mdx";
 
 export const metadata: Metadata = {
   title: "Learn",

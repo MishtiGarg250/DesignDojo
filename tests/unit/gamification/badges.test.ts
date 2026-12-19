@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { evaluateEligibleBadges } from "@/domain/badges";
+import { evaluateEligibleBadges } from "@/domain/gamification/badges";
 
 describe("Badge eligibility predicates", () => {
   const baseStats = {

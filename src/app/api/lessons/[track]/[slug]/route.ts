@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/db";
-import { getLessonBySlug, trackParamSchema } from "@/lib/mdx";
+import { auth } from "@/lib/auth/auth";
+import { prisma } from "@/lib/db/prisma";
+import { getLessonBySlug, trackParamSchema } from "@/lib/content/mdx";
 
 interface RouteContext {
   params: Promise<{ track: string; slug: string }>;

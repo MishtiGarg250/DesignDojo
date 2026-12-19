@@ -65,5 +65,39 @@ npm run db:seed     # Seed lessons & badges from MDX / catalog
 
 ## Key Invariants
 - **No XP farming:** `XpEvent` enforces `@@unique([userId, sourceType, sourceId])` inside a Prisma transaction.
-- **Timezone-safe streaks:** `src/domain/streak.ts` converts timestamps to the user's validated IANA timezone (`YYYY-MM-DD`) and compares UTC midnight epochs to prevent DST off-by-one bugs.
+- **Timezone-safe streaks:** `src/domain/gamification/streak.ts` converts timestamps to the user's validated IANA timezone (`YYYY-MM-DD`) and compares UTC midnight epochs to prevent DST off-by-one bugs.
 - **Server-only XP:** Clients never supply XP values; rewards are computed strictly on the server.
+
+## Folder Structure
+```text
+├── content/
+│   └── lessons/
+│       ├── hld/                      # 8 HLD MDX lessons
+│       └── lld/                      # 8 LLD MDX lessons
+├── prisma/
+│   ├── schema.prisma
+│   ├── seed.ts                       # Seed orchestrator
+│   └── seeds/                        # Modular seeds (lessons, badges, ...)
+├── src/
+│   ├── app/                          # Next.js App Router pages & /api/* routes
+│   ├── components/
+│   │   ├── auth/
+│   │   ├── layout/
+│   │   ├── learn/
+│   │   ├── providers/
+│   │   └── ui/
+│   ├── domain/
+│   │   └── gamification/             # Pure XP, streak, badge logic (board/ & dojo/ next)
+│   ├── lib/
+│   │   ├── auth/                     # Auth.js v5 config
+│   │   ├── config/                   # Env validation
+│   │   ├── content/                  # MDX loader & frontmatter schemas
+│   │   └── db/                       # Prisma & Redis singletons
+│   ├── server/
+│   │   └── services/                 # Server-side DB + Redis orchestration
+│   └── types/
+└── tests/
+    ├── e2e/                          # Playwright specs (one per phase)
+    └── unit/
+        └── gamification/             # Vitest unit tests
+```

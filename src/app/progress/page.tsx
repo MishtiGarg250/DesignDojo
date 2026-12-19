@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Award, CheckCircle2, Flame, Sparkles } from "lucide-react";
-import { auth } from "@/lib/auth";
-import { BADGE_CATALOG } from "@/domain/badges";
-import { getUserProgressSummary } from "@/server/gamification.service";
+import { auth } from "@/lib/auth/auth";
+import { BADGE_CATALOG } from "@/domain/gamification/badges";
+import { getUserProgressSummary } from "@/server/services/gamification.service";
 
 export const metadata: Metadata = {
   title: "Progress",
@@ -30,7 +30,7 @@ export default async function ProgressPage() {
       <header className="space-y-1">
         <h1 className="text-3xl font-extrabold tracking-tight text-fg">Your Progress</h1>
         <p className="text-sm text-fg-muted">
-          Signed in as {summary.user.name ?? summary.user.email} · Timezone: {summary.user.timezone}
+          Signed in as {summary.user.name ?? summary.user.email} Â· Timezone: {summary.user.timezone}
         </p>
       </header>
 
@@ -82,7 +82,7 @@ export default async function ProgressPage() {
             {summary.completedLessons.length} / {summary.totalLessons}
           </p>
           <Link href="/learn" className="inline-block text-xs font-semibold text-accent hover:underline">
-            Continue learning →
+            Continue learning â†’
           </Link>
         </div>
       </section>

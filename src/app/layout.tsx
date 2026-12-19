@@ -1,20 +1,20 @@
 import type { Metadata } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
-import { Providers } from "@/components/providers";
+import { Providers } from "@/components/providers/app-providers";
 import { Navbar } from "@/components/layout/navbar";
 import { TimezoneSync } from "@/components/layout/timezone-sync";
-import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/db";
-import { getActiveStreak } from "@/domain/streak";
-import { calculateLevel } from "@/domain/xp";
+import { auth } from "@/lib/auth/auth";
+import { prisma } from "@/lib/db/prisma";
+import { getActiveStreak } from "@/domain/gamification/streak";
+import { calculateLevel } from "@/domain/gamification/xp";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
 
 export const metadata: Metadata = {
   title: {
-    default: "DesignDojo — Learn System Design (HLD & LLD)",
+    default: "DesignDojo â€” Learn System Design (HLD & LLD)",
     template: "%s | DesignDojo",
   },
   description:
@@ -59,7 +59,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             {children}
           </main>
           <footer className="border-t border-border bg-surface py-6 text-center text-xs text-fg-muted">
-            DesignDojo — Learn → Draw → Drill → Earn XP
+            DesignDojo â€” Learn â†’ Draw â†’ Drill â†’ Earn XP
           </footer>
         </Providers>
       </body>

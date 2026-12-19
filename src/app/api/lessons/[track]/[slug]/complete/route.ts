@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
-import { trackParamSchema } from "@/lib/mdx";
-import { completeLesson } from "@/server/gamification.service";
+import { auth } from "@/lib/auth/auth";
+import { trackParamSchema } from "@/lib/content/mdx";
+import { completeLesson } from "@/server/services/gamification.service";
 
 interface RouteContext {
   params: Promise<{ track: string; slug: string }>;

@@ -1,4 +1,4 @@
-import { withRedis } from "@/lib/redis";
+import { withRedis } from "@/lib/db/redis";
 
 export const ALL_TIME_LEADERBOARD_KEY = "leaderboard:alltime";
 const WEEKLY_TTL_SECONDS = 60 * 60 * 24 * 21; // 21 days

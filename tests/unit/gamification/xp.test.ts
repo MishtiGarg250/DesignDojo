@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { addXp, calculateLevel, getLevelProgress, XP_PER_LEVEL, XP_REWARDS } from "@/domain/xp";
+import { addXp, calculateLevel, getLevelProgress, XP_PER_LEVEL, XP_REWARDS } from "@/domain/gamification/xp";
 
 describe("XP and Level calculations", () => {
   it("starts at level 1 with 0 XP", () => {

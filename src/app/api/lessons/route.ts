@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
-import { prisma } from "@/lib/db";
-import { getLessonMetaList, trackParamSchema } from "@/lib/mdx";
+import { auth } from "@/lib/auth/auth";
+import { prisma } from "@/lib/db/prisma";
+import { getLessonMetaList, trackParamSchema } from "@/lib/content/mdx";
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url);

@@ -3,8 +3,8 @@ import GitHub from "next-auth/providers/github";
 import Google from "next-auth/providers/google";
 import Credentials from "next-auth/providers/credentials";
 import { PrismaAdapter } from "@auth/prisma-adapter";
-import { prisma } from "@/lib/db";
-import { isDevAuthEnabled } from "@/lib/env";
+import { prisma } from "@/lib/db/prisma";
+import { isDevAuthEnabled } from "@/lib/config/env";
 
 const providers: NextAuthConfig["providers"] = [];
 

@@ -1,9 +1,9 @@
 import { Prisma, type XpSourceType } from "@prisma/client";
-import { prisma } from "@/lib/db";
-import { addXp, getLevelProgress, type LevelProgress } from "@/domain/xp";
-import { computeNextStreak, formatLocalDate, getActiveStreak, normalizeTimeZone } from "@/domain/streak";
-import { evaluateEligibleBadges } from "@/domain/badges";
-import { syncLeaderboardAfterXpAward } from "@/server/leaderboard.service";
+import { prisma } from "@/lib/db/prisma";
+import { addXp, getLevelProgress, type LevelProgress } from "@/domain/gamification/xp";
+import { computeNextStreak, formatLocalDate, getActiveStreak, normalizeTimeZone } from "@/domain/gamification/streak";
+import { evaluateEligibleBadges } from "@/domain/gamification/badges";
+import { syncLeaderboardAfterXpAward } from "@/server/services/leaderboard.service";
 
 export interface AwardXpInput {
   userId: string;

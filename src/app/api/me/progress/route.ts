@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
-import { auth } from "@/lib/auth";
-import { getUserProgressSummary } from "@/server/gamification.service";
+import { auth } from "@/lib/auth/auth";
+import { getUserProgressSummary } from "@/server/services/gamification.service";
 
 export async function GET() {
   const session = await auth();
