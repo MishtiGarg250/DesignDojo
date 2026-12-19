@@ -21,6 +21,7 @@
   "dependencies": {
     "@auth/prisma-adapter": "^2.7.4",
     "@prisma/client": "^6.2.1",
+    "@xyflow/react": "^13.1.0",
     "gray-matter": "^4.0.3",
     "ioredis": "^5.4.2",
     "lucide-react": "^0.469.0",
