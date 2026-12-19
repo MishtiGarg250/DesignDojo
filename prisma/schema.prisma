@@ -1,0 +1,290 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Auth.js v5 (Prisma Adapter) + DesignDojo User Profile & Gamification State
+// ---------------------------------------------------------------------------
+
+model User {
+  id             String    @id @default(cuid())
+  name           String?
+  email          String?   @unique
+  emailVerified  DateTime?
+  image          String?
+  xp             Int       @default(0)
+  level          Int       @default(1)
+  currentStreak  Int       @default(0)
+  longestStreak  Int       @default(0)
+  lastActiveDate String?   // YYYY-MM-DD in user's local timezone
+  timezone       String    @default("UTC")
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  accounts       Account[]
+  sessions       Session[]
+  xpEvents       XpEvent[]
+  lessonProgress LessonProgress[]
+  boards         Board[]
+  quizAttempts   QuizAttempt[]
+  drillAttempts  DrillAttempt[]
+  refactorSubs   RefactorSubmission[]
+  badges         UserBadge[]
+}
+
+model Account {
+  id                String  @id @default(cuid())
+  userId            String
+  type              String
+  provider          String
+  providerAccountId String
+  refresh_token     String? @db.Text
+  access_token      String? @db.Text
+  expires_at        Int?
+  token_type        String?
+  scope             String?
+  id_token          String? @db.Text
+  session_state     String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// ---------------------------------------------------------------------------
+// Learn Module (HLD & LLD Lessons)
+// ---------------------------------------------------------------------------
+
+enum Track {
+  HLD
+  LLD
+}
+
+model Lesson {
+  id       String           @id @default(cuid())
+  slug     String
+  track    Track
+  title    String
+  summary  String
+  order    Int
+  xpReward Int              @default(20)
+  progress LessonProgress[]
+
+  @@unique([track, slug])
+  @@index([track, order])
+}
+
+model LessonProgress {
+  id          String   @id @default(cuid())
+  userId      String
+  lessonId    String
+  completedAt DateTime @default(now())
+
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, lessonId])
+  @@index([userId])
+}
+
+// ---------------------------------------------------------------------------
+// Gamification (One-Time Server-Side XP Ledger & Badges)
+// ---------------------------------------------------------------------------
+
+enum XpSourceType {
+  LESSON_COMPLETE
+  QUIZ_CORRECT
+  DRILL_COMPLETE
+  REFACTOR_PASS
+  BOARD_REVIEW_PASS
+}
+
+model XpEvent {
+  id         String       @id @default(cuid())
+  userId     String
+  sourceType XpSourceType
+  sourceId   String
+  amount     Int
+  localDate  String       // YYYY-MM-DD in user's local timezone at award time
+  createdAt  DateTime     @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Database-level idempotency: each reward can only ever be granted once.
+  @@unique([userId, sourceType, sourceId])
+  @@index([userId, createdAt])
+  @@index([localDate])
+}
+
+model Badge {
+  id          String      @id @default(cuid())
+  key         String      @unique
+  name        String
+  description String
+  icon        String
+  users       UserBadge[]
+}
+
+model UserBadge {
+  id       String   @id @default(cuid())
+  userId   String
+  badgeId  String
+  earnedAt DateTime @default(now())
+
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  badge Badge @relation(fields: [badgeId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, badgeId])
+}
+
+// ---------------------------------------------------------------------------
+// HLD Board Module (Phase 2)
+// ---------------------------------------------------------------------------
+
+model Board {
+  id          String   @id @default(cuid())
+  ownerId     String
+  title       String
+  description String?
+  graph       Json
+  shareSlug   String?  @unique
+  isPublic    Boolean  @default(false)
+  templateKey String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  owner User @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+
+  @@index([ownerId, updatedAt])
+}
+
+model BoardTemplate {
+  id          String @id @default(cuid())
+  key         String @unique
+  title       String
+  description String
+  difficulty  String
+  graph       Json
+  order       Int
+}
+
+// ---------------------------------------------------------------------------
+// LLD Dojo Module (Phases 3 & 4)
+// ---------------------------------------------------------------------------
+
+model QuizQuestion {
+  id           String        @id @default(cuid())
+  slug         String        @unique
+  track        Track
+  category     String
+  scenario     String
+  options      Json
+  correctIndex Int
+  explanation  String
+  xpReward     Int           @default(10)
+  attempts     QuizAttempt[]
+}
+
+model QuizAttempt {
+  id            String   @id @default(cuid())
+  userId        String
+  questionId    String
+  selectedIndex Int
+  isCorrect     Boolean
+  createdAt     DateTime @default(now())
+
+  user     User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  question QuizQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@index([userId, questionId])
+}
+
+model ClassDrill {
+  id         String         @id @default(cuid())
+  slug       String         @unique
+  title      String
+  prompt     String
+  candidates Json
+  xpReward   Int            @default(30)
+  attempts   DrillAttempt[]
+}
+
+model DrillAttempt {
+  id          String   @id @default(cuid())
+  userId      String
+  drillId     String
+  selectedIds Json
+  score       Int
+  passed      Boolean
+  createdAt   DateTime @default(now())
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  drill ClassDrill @relation(fields: [drillId], references: [id], onDelete: Cascade)
+
+  @@index([userId, drillId])
+}
+
+model RefactorChallenge {
+  id          String               @id @default(cuid())
+  slug        String               @unique
+  title       String
+  prompt      String
+  starterCode String               @db.Text
+  testHarness String               @db.Text
+  rubric      Json
+  xpReward    Int                  @default(50)
+  submissions RefactorSubmission[]
+}
+
+model RefactorSubmission {
+  id           String   @id @default(cuid())
+  userId       String
+  challengeId  String
+  code         String   @db.Text
+  testsPassed  Boolean
+  testOutput   String   @db.Text
+  rubricResult Json
+  score        Int
+  createdAt    DateTime @default(now())
+
+  user      User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  challenge RefactorChallenge @relation(fields: [challengeId], references: [id], onDelete: Cascade)
+
+  @@index([userId, challengeId])
+}
+
+// ---------------------------------------------------------------------------
+// Analytics (Phase 5)
+// ---------------------------------------------------------------------------
+
+model AnalyticsEvent {
+  id        String   @id @default(cuid())
+  userId    String?
+  name      String
+  props     Json?
+  createdAt DateTime @default(now())
+
+  @@index([name, createdAt])
+}
