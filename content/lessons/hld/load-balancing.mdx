@@ -1,0 +1,37 @@
+---
+title: "Load Balancing"
+slug: "load-balancing"
+track: "HLD"
+order: 2
+summary: "How L4 and L7 load balancers distribute traffic, perform health checks, and keep services resilient."
+remember: "A load balancer eliminates app-server SPOFs, but make sure you have health checks and at least two healthy app servers behind it."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "NGINX: What Is Load Balancing?"
+    url: "https://www.nginx.com/resources/glossary/load-balancing/"
+    kind: "article"
+  - title: "AWS Elastic Load Balancing Overview"
+    url: "https://docs.aws.amazon.com/elasticloadbalancing/latest/userguide/what-is-load-balancing.html"
+    kind: "docs"
+---
+
+A **load balancer (LB)** sits in front of a pool of servers and routes incoming requests so no single machine gets overwhelmed.
+
+## Layer 4 vs. Layer 7
+- **L4 (Transport layer):** Routes by IP and TCP/UDP port. Extremely fast, lower overhead, cannot inspect HTTP paths or headers.
+- **L7 (Application layer):** Understands HTTP/HTTPS, paths, cookies, and headers. Can route `/api/*` to API servers and `/ws` to WebSocket servers, and terminate TLS.
+
+## Common Routing Algorithms
+| Algorithm | Best For | Tradeoff |
+|---|---|---|
+| **Round Robin** | Identical servers, uniform requests | Ignores current server load |
+| **Weighted Round Robin** | Mixed hardware capacities | Needs manual or tuned weights |
+| **Least Connections** | Long-lived or uneven requests | Slight bookkeeping overhead |
+| **Consistent Hashing** | Stateful caches / sticky routing | Minimizes remapping when nodes change |
+
+## Health Checks & Failover
+The LB periodically pings `/healthz` on each backend. If a node fails N consecutive checks, it is drained from rotation until it recovers.
+
+## Avoiding a New SPOF
+A single LB node can fail too. In production, run load balancers in an **active-active** or **active-passive** pair backed by DNS or anycast IP failover.

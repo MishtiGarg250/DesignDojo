@@ -1,0 +1,35 @@
+---
+title: "Databases & Sharding"
+slug: "databases-and-sharding"
+track: "HLD"
+order: 4
+summary: "SQL vs. NoSQL, replication for durability and reads, and horizontal sharding when one database isn't enough."
+remember: "Scale databases in order: indexing → caching → read replicas → vertical scaling → sharding. Shard only when you truly must."
+estimatedMinutes: 6
+xpReward: 20
+resources:
+  - title: "PostgreSQL High Availability & Replication"
+    url: "https://www.postgresql.org/docs/current/high-availability.html"
+    kind: "docs"
+  - title: "System Design Primer: Sharding"
+    url: "https://github.com/donnemartin/system-design-primer#sharding"
+    kind: "article"
+---
+
+Choosing and scaling the data tier is the hardest part of system design because data has gravity and state.
+
+## SQL vs. NoSQL
+- **SQL (PostgreSQL, MySQL):** Strong ACID transactions, joins, relational integrity. Default choice when schema is structured and consistency matters.
+- **NoSQL (DynamoDB, Cassandra, MongoDB):** Flexible schemas, built-in horizontal partitioning, massive write throughput at predictable latency. Weak or absent cross-item joins.
+
+## Replication (Second Copies)
+A **primary-replica** setup sends writes to the primary and copies changes to one or more replicas.
+- **Read scaling:** Route read-heavy queries to replicas.
+- **High availability:** Promote a replica if the primary dies.
+- **Catch:** Async replication creates *replication lag*—a user may briefly not see their own just-written data.
+
+## Sharding (Horizontal Partitioning)
+When writes or storage exceed a single primary node, split rows across multiple shards using a **shard key** (e.g. `user_id` or `tenant_id`).
+- **Hash-based sharding:** Even spread via `hash(key) % N`, or consistent hashing to simplify rebalancing.
+- **Range-based sharding:** Great for range queries, risky if recent ranges create hot shards.
+- **Tradeoffs:** Cross-shard joins, distributed transactions, and resharding are all painful—pick a shard key aligned with your most common access pattern.

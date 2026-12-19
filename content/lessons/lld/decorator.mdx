@@ -1,0 +1,51 @@
+---
+title: "Decorator Pattern"
+slug: "decorator"
+track: "LLD"
+order: 5
+summary: "Layer extra behavior onto objects dynamically by wrapping them in objects sharing the same interface."
+remember: "Use Decorator instead of subclass explosion—combine features like Coffee + Milk + Whip or Logger + Retry + Cache at runtime."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "Refactoring Guru: Decorator Pattern"
+    url: "https://refactoring.guru/design-patterns/decorator"
+    kind: "article"
+  - title: "Patterns.dev: Decorator Pattern"
+    url: "https://www.patterns.dev/vanilla/decorator-pattern/"
+    kind: "article"
+---
+
+If you try to model every feature combination via inheritance (`CoffeeWithMilkAndSugarAndWhip`), the number of subclasses explodes exponentially. **Decorator** solves this with composition: each wrapper implements the same interface, delegates to the wrapped object, and adds its own behavior before or after.
+
+## Common Real-World Examples
+- Beverage / pizza toppings calculator.
+- HTTP middleware stacks (auth → logging → caching → compression).
+- Node.js/Java I/O streams (`BufferedInputStream(FileInputStream)`).
+
+```ts
+interface Beverage {
+  description(): string;
+  costCents(): number;
+}
+
+class Espresso implements Beverage {
+  description = () => "Espresso";
+  costCents = () => 300;
+}
+
+class MilkDecorator implements Beverage {
+  constructor(private readonly base: Beverage) {}
+  description = () => `${this.base.description()} + Milk`;
+  costCents = () => this.base.costCents() + 75;
+}
+
+class CaramelDecorator implements Beverage {
+  constructor(private readonly base: Beverage) {}
+  description = () => `${this.base.description()} + Caramel`;
+  costCents = () => this.base.costCents() + 100;
+}
+
+const drink = new CaramelDecorator(new MilkDecorator(new Espresso()));
+// "Espresso + Milk + Caramel", 475 cents
+```

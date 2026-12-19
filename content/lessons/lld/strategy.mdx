@@ -1,0 +1,52 @@
+---
+title: "Strategy Pattern"
+slug: "strategy"
+track: "LLD"
+order: 2
+summary: "Encapsulate interchangeable algorithms behind a common interface so behavior swaps cleanly at runtime."
+remember: "Whenever you see a growing switch statement picking between algorithms (payment, pricing, sorting), reach for Strategy."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "Refactoring Guru: Strategy Pattern"
+    url: "https://refactoring.guru/design-patterns/strategy"
+    kind: "article"
+  - title: "TypeScript Handbook: Interfaces"
+    url: "https://www.typescriptlang.org/docs/handbook/2/objects.html"
+    kind: "docs"
+---
+
+The **Strategy** pattern extracts a family of interchangeable algorithms into separate objects sharing a single contract. The caller holds a reference to the strategy interface and delegates the work—no conditionals required.
+
+## When to Use It
+- Multiple pricing/discount rules, shipping calculators, payment gateways, or compression modes.
+- You want to switch behavior dynamically at runtime or test each algorithm in isolation.
+
+## Tradeoff
+Adds a small number of extra classes/functions, which is wasteful if you only ever have two trivial branches that never change.
+
+```ts
+interface PricingStrategy {
+  calculate(subtotalCents: number): number;
+}
+
+const regularPricing: PricingStrategy = {
+  calculate: (cents) => cents,
+};
+
+const studentDiscount: PricingStrategy = {
+  calculate: (cents) => Math.round(cents * 0.8),
+};
+
+class Checkout {
+  constructor(private strategy: PricingStrategy) {}
+
+  setStrategy(strategy: PricingStrategy) {
+    this.strategy = strategy;
+  }
+
+  total(subtotalCents: number): number {
+    return this.strategy.calculate(subtotalCents);
+  }
+}
+```

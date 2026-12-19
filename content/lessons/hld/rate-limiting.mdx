@@ -1,0 +1,34 @@
+---
+title: "Rate Limiting"
+slug: "rate-limiting"
+track: "HLD"
+order: 7
+summary: "Token bucket, leaky bucket, sliding window algorithms, and distributed rate limiting with Redis."
+remember: "Put rate limiting at the API gateway or edge, use a token bucket for friendly burst handling, and fail open or closed based on risk."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "Cloudflare: What Is Rate Limiting?"
+    url: "https://www.cloudflare.com/learning/bots/what-is-rate-limiting/"
+    kind: "article"
+  - title: "Stripe: Scaling Your API with Rate Limiters"
+    url: "https://stripe.com/blog/rate-limiters"
+    kind: "article"
+---
+
+Rate limiting caps how many requests a client, API key, or IP can send in a time window. It prevents abuse, protects downstream databases, and keeps costs predictable.
+
+## Common Algorithms
+- **Token Bucket:** Bucket holds `B` tokens refilling at rate `R`/sec. Allows short bursts while enforcing an average rate. Great general-purpose default.
+- **Leaky Bucket:** Requests enter a FIFO queue processed at a fixed rate. Smooths traffic spikes into steady output.
+- **Fixed Window Counter:** Counter per minute/second. Cheap, but allows 2× bursts right at the window boundary.
+- **Sliding Window Log / Counter:** Eliminates boundary bursts with higher accuracy and low memory (with counter approximation).
+
+## Distributed Rate Limiting
+With multiple API gateways behind a load balancer, local in-memory counters drift. Store counters in **Redis** using atomic `INCR` + `EXPIRE` or a small **Lua script** so check-and-decrement happens without race conditions.
+
+## Good API Hygiene
+Return HTTP **`429 Too Many Requests`** along with helpful headers:
+- `X-RateLimit-Limit`
+- `X-RateLimit-Remaining`
+- `Retry-After`

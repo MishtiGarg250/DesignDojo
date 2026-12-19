@@ -1,0 +1,62 @@
+---
+title: "State Pattern"
+slug: "state"
+track: "LLD"
+order: 6
+summary: "Replace fragile lifecycle flags and nested if/else blocks with explicit state objects that control valid transitions."
+remember: "If an object behaves completely differently depending on its status (vending machine, order lifecycle, elevator), model each status as a State."
+estimatedMinutes: 6
+xpReward: 20
+resources:
+  - title: "Refactoring Guru: State Pattern"
+    url: "https://refactoring.guru/design-patterns/state"
+    kind: "article"
+  - title: "XState: Finite State Machines"
+    url: "https://stately.ai/docs/state-machines-and-statecharts"
+    kind: "docs"
+---
+
+The **State** pattern models an object's lifecycle as a finite set of state objects. Each state decides which actions are legal and which state comes next—eliminating impossible flag combinations like `isPaid = true && isCancelled = true && isDraft = true`.
+
+## Strategy vs. State
+They share a similar UML shape, but differ in intent:
+- **Strategy:** Caller deliberately swaps independent algorithms.
+- **State:** Transitions are driven internally by lifecycle rules and domain events.
+
+```ts
+interface OrderState {
+  readonly name: string;
+  pay(): OrderState;
+  ship(): OrderState;
+}
+
+class DraftState implements OrderState {
+  readonly name = "draft";
+  pay(): OrderState {
+    return new PaidState();
+  }
+  ship(): OrderState {
+    throw new Error("Cannot ship an unpaid order.");
+  }
+}
+
+class PaidState implements OrderState {
+  readonly name = "paid";
+  pay(): OrderState {
+    throw new Error("Order is already paid.");
+  }
+  ship(): OrderState {
+    return new ShippedState();
+  }
+}
+
+class ShippedState implements OrderState {
+  readonly name = "shipped";
+  pay(): OrderState {
+    throw new Error("Order is already shipped.");
+  }
+  ship(): OrderState {
+    throw new Error("Order is already shipped.");
+  }
+}
+```

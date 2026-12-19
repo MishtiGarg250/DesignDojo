@@ -1,0 +1,46 @@
+---
+title: "Factory Pattern"
+slug: "factory"
+track: "LLD"
+order: 4
+summary: "Centralize object creation behind a factory method or function so callers depend on interfaces, not constructors."
+remember: "Reach for Factory when construction depends on runtime input (config, message type, vehicle kind) and callers shouldn't know concrete classes."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "Refactoring Guru: Factory Method"
+    url: "https://refactoring.guru/design-patterns/factory-method"
+    kind: "article"
+  - title: "Refactoring Guru: Abstract Factory"
+    url: "https://refactoring.guru/design-patterns/abstract-factory"
+    kind: "article"
+---
+
+The **Factory** pattern separates *creating* an object from *using* it. Instead of scattering `new PdfExporter()` / `new CsvExporter()` across your codebase, one factory maps a key or config to the right implementation.
+
+## Factory Method vs. Abstract Factory
+- **Simple / Factory Method:** Creates one product type (`createVehicle("truck")`).
+- **Abstract Factory:** Creates families of matching products (e.g., light-theme vs. dark-theme button + modal + input).
+
+## Why Interviewers Love It
+In problems like **Parking Lot**, **Notification Service**, or **File Parsers**, factories keep core orchestration clean when new types are added later.
+
+```ts
+interface Vehicle {
+  readonly spotsRequired: number;
+  readonly kind: string;
+}
+
+type VehicleKind = "bike" | "car" | "bus";
+
+function createVehicle(kind: VehicleKind): Vehicle {
+  switch (kind) {
+    case "bike":
+      return { kind: "bike", spotsRequired: 1 };
+    case "car":
+      return { kind: "car", spotsRequired: 1 };
+    case "bus":
+      return { kind: "bus", spotsRequired: 5 };
+  }
+}
+```

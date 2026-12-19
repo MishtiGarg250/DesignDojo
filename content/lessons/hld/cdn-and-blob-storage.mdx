@@ -1,0 +1,34 @@
+---
+title: "CDN & Blob Storage"
+slug: "cdn-and-blob-storage"
+track: "HLD"
+order: 8
+summary: "Serving images, videos, and static assets globally using object storage paired with edge CDNs."
+remember: "Never store large binaries inside your SQL database—save files to blob storage, store only metadata/URLs in SQL, and front reads with a CDN."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "Cloudflare: What Is a CDN?"
+    url: "https://www.cloudflare.com/learning/cdn/what-is-a-cdn/"
+    kind: "article"
+  - title: "AWS S3 Overview"
+    url: "https://docs.aws.amazon.com/AmazonS3/latest/userguide/Welcome.html"
+    kind: "docs"
+---
+
+Databases excel at small, queryable records—not 4K videos, PDFs, or millions of avatars.
+
+## Blob / Object Storage
+Services like S3, GCS, or Cloudflare R2 store immutable binary objects addressed by key (`bucket/avatars/u42.webp`) with extreme durability (often 11 nines) at a fraction of DB disk cost.
+- **Uploads:** Use **presigned URLs** so clients upload directly to blob storage without tying up your app servers.
+- **Metadata:** Store owner, content type, size, and object key in PostgreSQL or NoSQL.
+
+## Content Delivery Network (CDN)
+A CDN caches static and cacheable dynamic responses at **edge PoPs** geographically close to users.
+- Cuts latency dramatically by avoiding cross-continent round trips.
+- Offloads bandwidth and protects your origin servers from traffic spikes.
+
+## Push vs. Pull CDNs & Cache Busting
+- **Pull CDN (most common):** Fetches from origin on first miss and caches according to `Cache-Control` headers.
+- **Push CDN:** You upload assets directly to edge ahead of time.
+- **Immutable URLs:** Include a content hash in filenames (`app.a3f9c2.js`) so you can cache for a full year and still deploy updates instantly.

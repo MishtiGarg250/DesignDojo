@@ -1,0 +1,59 @@
+---
+title: "Command Pattern"
+slug: "command"
+track: "LLD"
+order: 7
+summary: "Turn requests and actions into standalone objects to support undo/redo stacks, queuing, logging, and macros."
+remember: "If a prompt asks for undo/redo, action history, or queued operations, encapsulate each action as a Command with execute() and undo()."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "Refactoring Guru: Command Pattern"
+    url: "https://refactoring.guru/design-patterns/command"
+    kind: "article"
+  - title: "Game Programming Patterns: Command"
+    url: "https://gameprogrammingpatterns.com/command.html"
+    kind: "book"
+---
+
+The **Command** pattern wraps an action and its arguments inside an object with `execute()` (and optionally `undo()`). Because actions become first-class data, you can push them onto a history stack, queue them, replay them, or batch them into macros.
+
+## Classic Interview Use Cases
+- Text editor or drawing canvas **undo/redo**.
+- Smart-home remote buttons mapped to arbitrary devices.
+- Transactional job queues and audit trails.
+
+```ts
+interface Command {
+  execute(): void;
+  undo(): void;
+}
+
+class AddTextCommand implements Command {
+  constructor(
+    private readonly doc: { text: string },
+    private readonly chunk: string
+  ) {}
+
+  execute() {
+    this.doc.text += this.chunk;
+  }
+
+  undo() {
+    this.doc.text = this.doc.text.slice(0, -this.chunk.length);
+  }
+}
+
+class HistoryManager {
+  private stack: Command[] = [];
+
+  run(cmd: Command) {
+    cmd.execute();
+    this.stack.push(cmd);
+  }
+
+  undo() {
+    this.stack.pop()?.undo();
+  }
+}
+```

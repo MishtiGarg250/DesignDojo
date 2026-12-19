@@ -1,0 +1,35 @@
+---
+title: "Queues & Async Work"
+slug: "queues-and-async-work"
+track: "HLD"
+order: 5
+summary: "Decoupling slow or bursty tasks with message queues, background workers, retries, and dead-letter queues."
+remember: "Keep the user-facing request fast: put slow work on app server → queue → worker, and always make consumers idempotent."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "RabbitMQ Tutorials"
+    url: "https://www.rabbitmq.com/tutorials"
+    kind: "docs"
+  - title: "AWS SQS Developer Guide"
+    url: "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/welcome.html"
+    kind: "docs"
+---
+
+Not everything belongs inside the synchronous HTTP request/response cycle. Sending emails, resizing videos, fanning out feeds, and generating PDFs should run asynchronously.
+
+## The Pattern: App → Queue → Worker
+1. **App Server** validates the request, writes core state, publishes a job message, and responds `202 Accepted` immediately.
+2. **Queue** (SQS, RabbitMQ, Kafka) buffers jobs durably so traffic spikes don't crush downstream services.
+3. **Worker** pulls jobs at a sustainable rate, processes them, and acknowledges completion.
+
+## Delivery Guarantees & Idempotency
+Most distributed queues provide **at-least-once delivery**—a worker might crash after processing but before acknowledging, causing a redelivery.
+- Always design workers to be **idempotent** (use a deduplication key / idempotency token or upsert).
+
+## Retries & Dead-Letter Queues (DLQ)
+Transient errors happen. Retry with **exponential backoff + jitter**. After N failed attempts, route the poison message to a **DLQ** so engineers can inspect and replay it without blocking healthy traffic.
+
+## Queue vs. Event Log
+- **Work queue (SQS/RabbitMQ):** Each message is consumed once by a worker and deleted.
+- **Event log (Kafka):** Messages are retained and multiple independent consumer groups can replay them.

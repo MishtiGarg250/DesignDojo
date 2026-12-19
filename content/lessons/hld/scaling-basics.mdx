@@ -1,0 +1,38 @@
+---
+title: "Scaling Basics"
+slug: "scaling-basics"
+track: "HLD"
+order: 1
+summary: "Vertical vs. horizontal scaling, bottlenecks, and how to grow from one server to millions of users."
+remember: "Scale vertically to move fast early; design stateless services early so you can scale horizontally when growth hits."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "System Design Primer: Scalability"
+    url: "https://github.com/donnemartin/system-design-primer#scalability"
+    kind: "article"
+  - title: "Cloud Architecture Center: Autoscaling"
+    url: "https://cloud.google.com/architecture/framework/scalability"
+    kind: "docs"
+---
+
+When traffic outgrows a single machine, you have two levers:
+
+## Vertical Scaling (Scale Up)
+Upgrade the existing server with more CPU, RAM, or faster NVMe storage.
+- **Pros:** Zero architecture changes, no network hops between app nodes, great for prototypes and primary databases.
+- **Cons:** Hard hardware ceiling, single point of failure (SPOF), and exponential cost per unit of capacity.
+
+## Horizontal Scaling (Scale Out)
+Add more machines behind a load balancer and distribute requests across them.
+- **Pros:** Near-linear growth, high availability (if one node dies, others keep serving), cheaper commodity hardware.
+- **Cons:** Requires **stateless** app servers (store sessions in Redis or a DB, not local RAM), introduces distributed coordination and observability overhead.
+
+## Identifying the Next Bottleneck
+1. **CPU-bound:** Compress/optimize hot loops, add app servers, offload heavy jobs to workers.
+2. **Memory-bound:** Add caches, bound payload sizes, tune connection pools.
+3. **Database-bound:** Add indexes, read replicas, caching, and eventually sharding.
+4. **Network / I/O-bound:** Serve static media from a CDN, batch requests, use async queues.
+
+## Practical Rule of Thumb
+Measure latency (`p50`, `p95`, `p99`), throughput (RPS), and error rate before scaling. Always ask: *can a single request stay stateless so any server can handle it?*

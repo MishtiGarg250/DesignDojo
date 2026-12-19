@@ -1,0 +1,34 @@
+---
+title: "Caching"
+slug: "caching"
+track: "HLD"
+order: 3
+summary: "Cache-aside, write-through, eviction policies, TTLs, and how to prevent cache stampedes."
+remember: "Cache reads close to your app servers with a clear TTL and invalidation rule—an uncached hot key or stale cache causes most outages."
+estimatedMinutes: 6
+xpReward: 20
+resources:
+  - title: "Redis Caching Strategies"
+    url: "https://redis.io/docs/latest/develop/use/patterns/"
+    kind: "docs"
+  - title: "AWS Caching Best Practices"
+    url: "https://aws.amazon.com/caching/best-practices/"
+    kind: "article"
+---
+
+Caching keeps frequently accessed data in fast memory (like Redis or Memcached) so you avoid repeating expensive database queries or computations.
+
+## Core Read/Write Patterns
+1. **Cache-Aside (Lazy Loading):** App checks cache → on miss, reads DB → writes to cache with a TTL. Simple and resilient if the cache goes down.
+2. **Write-Through:** App writes to cache and DB together. Keeps cache fresh, adds slight write latency.
+3. **Write-Back (Write-Behind):** App writes to cache and flushes to DB asynchronously. Super fast writes, risk of data loss on crash.
+
+## Eviction Policies & TTL
+Memory is finite. Combine a **TTL (Time-To-Live)** to prevent permanent staleness with an eviction policy:
+- **LRU (Least Recently Used):** Great default for general workloads.
+- **LFU (Least Frequently Used):** Protects popular "hot" items during scans.
+
+## Failure Modes to Mention in Interviews
+- **Cache Stampede (Thundering Herd):** A hot key expires and thousands of requests hit the DB at once. Fix with request coalescing (singleflight), jittered TTLs, or early background refresh.
+- **Cache Penetration:** Queries for keys that never exist bypass the cache every time. Cache negative results (`null`) briefly or guard with a Bloom filter.
+- **Hot Key:** One key overwhelms a single Redis shard. Replicate or cache locally in app memory for a few seconds.

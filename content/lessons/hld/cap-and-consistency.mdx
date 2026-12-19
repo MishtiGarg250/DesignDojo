@@ -1,0 +1,35 @@
+---
+title: "CAP & Consistency"
+slug: "cap-and-consistency"
+track: "HLD"
+order: 6
+summary: "Understanding partitions, CP vs. AP tradeoffs, and practical consistency models in distributed systems."
+remember: "Networks will partition—so real systems don't choose CA. They choose between CP (refuse stale writes) and AP (stay available and reconcile)."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "IBM: What Is the CAP Theorem?"
+    url: "https://www.ibm.com/topics/cap-theorem"
+    kind: "article"
+  - title: "Martin Kleppmann: Please Stop Calling Databases CP or AP"
+    url: "https://martin.kleppmann.com/2015/05/11/please-stop-calling-databases-cp-or-ap.html"
+    kind: "article"
+---
+
+In a distributed data store, replicas talk over an unreliable network. The **CAP theorem** frames the core tradeoff during a network split.
+
+## The Three Properties
+- **Consistency (C):** Every read sees the most recent write or an error (linearizability).
+- **Availability (A):** Every non-failing node returns a response (without guaranteeing it has the latest write).
+- **Partition Tolerance (P):** The system continues operating even when network packets are dropped between nodes.
+
+## Why P Is Mandatory
+Network partitions happen in the real world. When a partition splits two replicas, you must choose:
+- **CP:** Reject or block requests on the minority side to guarantee correctness. Ideal for bank balances, seat bookings, and inventory.
+- **AP:** Keep serving possibly stale reads/writes and merge later. Ideal for social feeds, view counters, and shopping carts.
+
+## Practical Consistency Spectrum
+Modern systems rarely pick pure extremes (and latency matters even without partitions—see **PACELC**):
+- **Strong consistency:** Read always sees latest write.
+- **Read-your-writes:** A user always sees their own updates right away (e.g., route their reads briefly to primary).
+- **Eventual consistency:** Replicas converge over time if writes stop.

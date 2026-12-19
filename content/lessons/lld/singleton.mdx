@@ -1,0 +1,51 @@
+---
+title: "Singleton Pattern"
+slug: "singleton"
+track: "LLD"
+order: 8
+summary: "Ensure a class has exactly one shared instance—and know when dependency injection is a better alternative."
+remember: "Singletons fit truly shared resources (connection pools, config loaders), but overuse introduces hidden global state that hurts unit tests."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "Refactoring Guru: Singleton Pattern"
+    url: "https://refactoring.guru/design-patterns/singleton"
+    kind: "article"
+  - title: "Next.js + Prisma Best Practice: Singleton Client"
+    url: "https://www.prisma.io/docs/orm/more/help-and-troubleshooting/help-articles/nextjs-prisma-client-dev-troubleshooting"
+    kind: "docs"
+---
+
+The **Singleton** pattern restricts a class to a single instance and exposes a global access point to it. In fact, DesignDojo uses this exact pattern in `src/lib/db.ts` so hot reloads in development don't exhaust PostgreSQL connections.
+
+## Good Uses
+- Database connection pools and Redis clients.
+- Immutable application configuration loaded once at startup.
+- Structured loggers or telemetry exporters.
+
+## Why to Use It Sparingly
+- **Hard to test:** Global state leaks between unit tests unless reset manually.
+- **Hidden coupling:** Callers don't declare the dependency in their constructor.
+- **Concurrency:** In multithreaded runtimes (Java/Go/C++), lazy initialization must be thread-safe.
+
+```ts
+class AppConfig {
+  private static instance: AppConfig | null = null;
+  readonly env: string;
+
+  private constructor() {
+    this.env = process.env.NODE_ENV ?? "development";
+  }
+
+  static getInstance(): AppConfig {
+    if (!AppConfig.instance) {
+      AppConfig.instance = new AppConfig();
+    }
+    return AppConfig.instance;
+  }
+}
+
+const a = AppConfig.getInstance();
+const b = AppConfig.getInstance();
+// a === b is true
+```

@@ -1,0 +1,53 @@
+---
+title: "Observer Pattern"
+slug: "observer"
+track: "LLD"
+order: 3
+summary: "Publish state changes to any number of loosely coupled subscribers without hard-coding who listens."
+remember: "Use Observer when one event should trigger multiple independent reactions (UI updates, emails, metrics, audit logs)."
+estimatedMinutes: 5
+xpReward: 20
+resources:
+  - title: "Refactoring Guru: Observer Pattern"
+    url: "https://refactoring.guru/design-patterns/observer"
+    kind: "article"
+  - title: "MDN: EventTarget"
+    url: "https://developer.mozilla.org/en-US/docs/Web/API/EventTarget"
+    kind: "docs"
+---
+
+The **Observer** (publish-subscribe) pattern defines a one-to-many dependency so when a subject changes state, all registered listeners are notified automatically.
+
+## When to Use It
+- Real-time dashboards, stock tickers, notification fan-out, and event-driven domain models.
+- Decoupling the producer of an event from downstream side effects.
+
+## Pitfalls to Watch
+- **Memory leaks:** Always provide an `unsubscribe` function so short-lived listeners don't stay pinned in memory.
+- **Cascading failures:** One slow or throwing listener shouldn't break all other observers.
+
+```ts
+type Listener<T> = (event: T) => void;
+
+class EventBus<T> {
+  private listeners = new Set<Listener<T>>();
+
+  subscribe(listener: Listener<T>): () => void {
+    this.listeners.add(listener);
+    return () => this.listeners.delete(listener);
+  }
+
+  publish(event: T): void {
+    for (const listener of this.listeners) {
+      listener(event);
+    }
+  }
+}
+
+const priceFeed = new EventBus<{ symbol: string; price: number }>();
+const unsubscribe = priceFeed.subscribe((tick) => {
+  console.log(`${tick.symbol}: $${tick.price}`);
+});
+priceFeed.publish({ symbol: "DOJO", price: 42 });
+unsubscribe();
+```
