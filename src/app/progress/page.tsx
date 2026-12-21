@@ -26,7 +26,7 @@ export default async function ProgressPage() {
   const earnedKeys = new Set(summary.badges.map((b) => b.key));
 
   return (
-    <div className="space-y-8">
+    <div className="mx-auto max-w-6xl space-y-8 px-5 py-10 sm:px-8 sm:py-12">
       <header className="space-y-1">
         <h1 className="text-3xl font-extrabold tracking-tight text-fg">Your Progress</h1>
         <p className="text-sm text-fg-muted">

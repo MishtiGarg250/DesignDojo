@@ -348,7 +348,7 @@ function BoardCanvasInner({
   }
 
   return (
-    <div className="space-y-3">
+    <div className="mx-auto max-w-[1440px] space-y-3 px-4 py-4 sm:px-6">
       {/* Toolbar */}
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface p-3">
         <div className="flex min-w-0 flex-1 items-center gap-2">
@@ -475,7 +475,7 @@ function BoardCanvasInner({
           <div
             className={`${
               showPalette ? "block" : "hidden"
-            } max-h-[68vh] overflow-y-auto rounded-xl border border-border bg-surface p-3 lg:block`}
+            } no-scrollbar max-h-[68vh] overflow-y-auto rounded-xl border border-border bg-surface p-3 lg:block`}
           >
             <ComponentPalette onAddComponent={handleAddFromButton} readOnly={readOnly} />
           </div>
@@ -537,7 +537,7 @@ function BoardCanvasInner({
           )}
 
           {showReview && (
-            <div className="max-h-[62vh] overflow-y-auto rounded-xl border border-border bg-surface p-3">
+            <div className="no-scrollbar max-h-[62vh] overflow-y-auto rounded-xl border border-border bg-surface p-3">
               <ReviewPanel
                 review={review}
                 onVerifyServer={readOnly ? undefined : () => void handleVerifyServer()}

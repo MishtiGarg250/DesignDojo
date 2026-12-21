@@ -1,15 +1,15 @@
 "use client";
 
 import { useEffect } from "react";
-import { useSession } from "next-auth/react";
+import { useAuth } from "@clerk/nextjs";
 
 const STORAGE_KEY = "designdojo:tz-synced";
 
 export function TimezoneSync() {
-  const { status } = useSession();
+  const { isSignedIn } = useAuth();
 
   useEffect(() => {
-    if (status !== "authenticated") return;
+    if (!isSignedIn) return;
     try {
       const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
       if (!tz) return;
@@ -27,7 +27,7 @@ export function TimezoneSync() {
     } catch {
       // Ignore if Intl or sessionStorage is unavailable.
     }
-  }, [status]);
+  }, [isSignedIn]);
 
   return null;
 }

@@ -36,3 +36,6 @@ prisma/*.db-journal
 .DS_Store
 *.pem
 *.tsbuildinfo
+
+# clerk configuration (can include secrets)
+/.clerk/

@@ -65,7 +65,7 @@ export default async function LessonDetailPage({ params }: LessonPageProps) {
   }
 
   return (
-    <article className="mx-auto max-w-3xl space-y-6">
+    <article className="mx-auto max-w-3xl space-y-6 px-5 py-10 sm:px-8 sm:py-12">
       <Link
         href="/learn"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
@@ -91,7 +91,7 @@ export default async function LessonDetailPage({ params }: LessonPageProps) {
         <p className="text-base text-fg-muted">{doc.meta.summary}</p>
       </header>
 
-      <div className="prose prose-slate max-w-none dark:prose-invert prose-headings:scroll-mt-20 prose-headings:font-bold prose-a:text-accent">
+      <div className="prose prose-neutral max-w-none text-[#2c2926] prose-headings:scroll-mt-20 prose-headings:font-bold prose-headings:text-[#141413] prose-p:leading-7 prose-p:text-[#2c2926] prose-strong:font-semibold prose-strong:text-[#141413] prose-li:text-[#2c2926] prose-a:font-semibold prose-a:text-[#141413] prose-a:underline prose-a:decoration-[#141413]/40 hover:prose-a:decoration-[#141413] prose-code:text-[#141413] prose-blockquote:border-[#141413]/30 prose-blockquote:text-[#44403c]">
         <MDXRemote source={doc.content} />
       </div>
 

@@ -16,15 +16,17 @@ export default async function BoardPage() {
   const boards = session?.user?.id ? await listUserBoards(session.user.id) : [];
 
   return (
-    <BoardsHub
-      templates={templates.map((t) => ({
-        key: t.key,
-        title: t.title,
-        description: t.description,
-        difficulty: t.difficulty,
-      }))}
-      initialBoards={boards}
-      isAuthenticated={Boolean(session?.user?.id)}
-    />
+    <div className="mx-auto max-w-6xl px-5 py-10 sm:px-8 sm:py-12">
+      <BoardsHub
+        templates={templates.map((t) => ({
+          key: t.key,
+          title: t.title,
+          description: t.description,
+          difficulty: t.difficulty,
+        }))}
+        initialBoards={boards}
+        isAuthenticated={Boolean(session?.user?.id)}
+      />
+    </div>
   );
 }

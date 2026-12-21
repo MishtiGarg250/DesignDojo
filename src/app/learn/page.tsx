@@ -107,7 +107,7 @@ export default async function LearnPage() {
   }
 
   return (
-    <div className="space-y-10">
+    <div className="mx-auto max-w-6xl space-y-10 px-5 py-10 sm:px-8 sm:py-12">
       <header className="space-y-2">
         <h1 className="text-3xl font-extrabold tracking-tight text-fg">Learn System Design</h1>
         <p className="max-w-2xl text-sm text-fg-muted sm:text-base">
