@@ -34,8 +34,8 @@ const config: Config = {
         "dd-ink": "#1f1f1f",
       },
       fontFamily: {
-        sans: ["var(--font-raleway)", "system-ui", "sans-serif"],
-        mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
+        sans: ["Raleway", "system-ui", "sans-serif"],
+        mono: ["JetBrains Mono", "ui-monospace", "monospace"],
       },
     },
   },

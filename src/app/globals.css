@@ -161,7 +161,7 @@
 }
 
 .prose code {
-  font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
 }
 
 .prose :not(pre) > code {

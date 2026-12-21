@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Raleway, JetBrains_Mono } from "next/font/google";
+import "@fontsource/raleway/400.css";
+import "@fontsource/raleway/500.css";
+import "@fontsource/raleway/600.css";
+import "@fontsource/raleway/700.css";
+import "@fontsource/jetbrains-mono/400.css";
 import { ArrowRight } from "lucide-react";
 import "./globals.css";
 import { Providers } from "@/components/providers/app-providers";
@@ -10,13 +14,6 @@ import { auth } from "@/lib/auth/auth";
 import { prisma } from "@/lib/db/prisma";
 import { getActiveStreak } from "@/domain/gamification/streak";
 import { calculateLevel } from "@/domain/gamification/xp";
-
-const raleway = Raleway({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-raleway",
-});
-const jetbrainsMono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains-mono" });
 
 export const metadata: Metadata = {
   title: {
@@ -50,7 +47,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const navStats = await getNavStats();
 
   return (
-    <html lang="en" suppressHydrationWarning className={`${raleway.variable} ${jetbrainsMono.variable}`}>
+    <html lang="en" suppressHydrationWarning>
       <body className="flex min-h-screen flex-col bg-[#fff7f0] font-sans text-[#1f1f1f]">
         <a
           href="#main-content"
