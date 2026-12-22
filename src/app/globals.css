@@ -216,3 +216,11 @@
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
+body.challenge-fullscreen #main-content + div {
+  display: none;
+}
+
+body.challenge-fullscreen header {
+  display: none;
+}

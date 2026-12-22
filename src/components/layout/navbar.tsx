@@ -16,6 +16,7 @@ const NAV_LINKS = [
   { href: "/learn", label: "Learn", pill: true },
   { href: "/board", label: "HLD Board", pill: false },
   { href: "/dojo", label: "Dojo", pill: false },
+  { href: "/challenges", label: "Challenges", pill: false },
   { href: "/leaderboard", label: "Leaderboard", pill: false },
 ];
 

@@ -10,6 +10,9 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
+    "test:challenge-parser": "vitest run packages/challenge-parser/tests",
+    "challenge:build": "tsc -p packages/challenge-parser/tsconfig.json",
+    "challenge:validate": "tsx packages/challenge-parser/src/cli.ts",
     "test:e2e": "playwright test",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
@@ -20,6 +23,7 @@
   },
   "dependencies": {
     "@auth/prisma-adapter": "^2.7.4",
+    "@mdx-js/mdx": "^3.1.1",
     "@clerk/nextjs": "^7.15.3",
     "@fontsource/jetbrains-mono": "^5.3.1",
     "@fontsource/raleway": "^5.3.1",

@@ -1,0 +1,11 @@
+{
+  "id": "mini-ecommerce",
+  "version": "1.0.0",
+  "runtime": "node",
+  "language": "typescript",
+  "framework": "mern",
+  "frontend": { "path": "project/client", "command": "npm run dev", "port": 5173 },
+  "backend": { "path": "project/server", "command": "npm run dev", "port": 5000 },
+  "database": { "type": "mongodb" },
+  "tests": { "publicPath": "tests/public", "hiddenPath": "tests/hidden", "command": "npm test", "timeout": 30000 }
+}

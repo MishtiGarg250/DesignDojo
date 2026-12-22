@@ -4,7 +4,7 @@ import path from "node:path";
 export default defineConfig({
   test: {
     environment: "node",
-    include: ["tests/unit/**/*.test.ts"],
+    include: ["tests/unit/**/*.test.ts", "packages/challenge-parser/tests/**/*.test.ts"],
     globals: false,
     coverage: {
       provider: "v8",

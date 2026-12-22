@@ -1,0 +1,42 @@
+[
+  {
+    "id": "cart-add-new",
+    "description": "Adding a product to an empty cart stores quantity one",
+    "target": "cart",
+    "operation": "addToCart",
+    "args": { "items": [], "item": { "productId": "book-1", "price": 12, "quantity": 1 } },
+    "expected": [{ "productId": "book-1", "price": 12, "quantity": 1 }]
+  },
+  {
+    "id": "cart-accumulate",
+    "description": "Adding the same product again accumulates quantity",
+    "target": "cart",
+    "operation": "addToCart",
+    "args": { "items": [{ "productId": "book-1", "price": 12, "quantity": 1 }], "item": { "productId": "book-1", "price": 12, "quantity": 1 } },
+    "expected": [{ "productId": "book-1", "price": 12, "quantity": 2 }]
+  },
+  {
+    "id": "cart-separate",
+    "description": "Different product IDs remain separate cart lines",
+    "target": "cart",
+    "operation": "addToCart",
+    "args": { "items": [{ "productId": "book-1", "price": 12, "quantity": 1 }], "item": { "productId": "pen-1", "price": 3, "quantity": 1 } },
+    "expected": [{ "productId": "book-1", "price": 12, "quantity": 1 }, { "productId": "pen-1", "price": 3, "quantity": 1 }]
+  },
+  {
+    "id": "cart-total",
+    "description": "Cart total multiplies each price by quantity",
+    "target": "cart",
+    "operation": "cartTotal",
+    "args": { "items": [{ "productId": "book-1", "price": 12, "quantity": 2 }, { "productId": "pen-1", "price": 3, "quantity": 3 }] },
+    "expected": 33
+  },
+  {
+    "id": "order-total",
+    "description": "Order total includes every line item",
+    "target": "orders",
+    "operation": "createOrder",
+    "args": { "items": [{ "price": 12, "quantity": 2 }, { "price": 3, "quantity": 3 }] },
+    "expected": { "total": 33, "itemCount": 2 }
+  }
+]

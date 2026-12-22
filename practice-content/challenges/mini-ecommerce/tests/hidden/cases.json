@@ -1,0 +1,7 @@
+[
+  { "id": "quantity-zero", "description": "Zero quantity is rejected" },
+  { "id": "quantity-negative", "description": "Negative quantity is rejected" },
+  { "id": "product-unknown", "description": "Unknown product returns a useful error" },
+  { "id": "price-decimal", "description": "Decimal price precision remains stable" },
+  { "id": "order-empty", "description": "An empty order has zero total" }
+]
