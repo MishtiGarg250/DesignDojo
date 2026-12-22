@@ -2,6 +2,8 @@
 
 DesignDojo is a practice platform for High-Level Design (HLD) and Low-Level Design (LLD). It combines short lessons, an interactive architecture board, coding and design drills, and progress tracking.
 
+<img width="1902" height="876" alt="image" src="https://github.com/user-attachments/assets/0e9633f8-edfd-4dd3-858a-987eb6d991a3" />
+
 ## Tech stack
 
 - **App:** Next.js App Router, React, TypeScript, and Tailwind CSS
@@ -35,24 +37,6 @@ npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000).
-
-### Environment variables
-
-| Variable | Required | Description |
-| --- | --- | --- |
-| `DATABASE_URL` | Yes | PostgreSQL connection string |
-| `REDIS_URL` | Recommended | Redis connection string; caching and leaderboard features can fall back when Redis is unavailable |
-| `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Yes | Clerk publishable key for the selected Clerk instance |
-| `CLERK_SECRET_KEY` | Yes | Matching Clerk secret key; keep it server-side |
-| `NEXT_PUBLIC_CLERK_SIGN_IN_URL` | Optional | Sign-in route; defaults to `/signin` |
-| `NEXT_PUBLIC_CLERK_SIGN_UP_URL` | Optional | Sign-up route; defaults to `/signup` |
-| `NEXT_PUBLIC_CLERK_SIGN_IN_FALLBACK_REDIRECT_URL` | Optional | Redirect after sign-in; commonly `/learn` |
-| `NEXT_PUBLIC_CLERK_SIGN_UP_FALLBACK_REDIRECT_URL` | Optional | Redirect after sign-up; commonly `/learn` |
-| `NEXT_PUBLIC_APP_URL` | Optional | Public app URL, such as `http://localhost:3000` |
-| `JUDGE0_API_URL` | For code execution | Judge0 CE endpoint |
-| `JUDGE0_API_KEY` | Optional | API key if the Judge0 endpoint requires one |
-
-When using a Clerk custom domain, configure it in Clerk and use the matching keys from that instance. A development key and a production custom-domain key are not interchangeable.
 
 ## Useful commands
 
