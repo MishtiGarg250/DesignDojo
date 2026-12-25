@@ -15,7 +15,7 @@ const DOJO_MODES = [
     title: "Pattern-Spotting Quiz",
     description:
       "Test your instincts across HLD tradeoffs and LLD design patterns (Strategy, Observer, Factory, SOLID) with instant explanations.",
-    href: "/dojo/quiz",
+    href: "/designdojo/dojo/quiz",
     action: "Start quiz",
     bg: "bg-[#eed1ff]",
     xp: "+10 XP / question",
@@ -27,7 +27,7 @@ const DOJO_MODES = [
     title: "Parking Lot Class Drill",
     description:
       "Pick the right domain classes for a multi-floor Parking Lot system, avoid distractors, and pass the 80% grading rubric.",
-    href: "/dojo/drill",
+    href: "/designdojo/dojo/drill",
     action: "Launch drill",
     bg: "bg-[#c3f2d0]",
     xp: "+30 XP on pass",
@@ -39,7 +39,7 @@ const DOJO_MODES = [
     title: "Code Refactor Challenges",
     description:
       "Refactor rigid legacy code into clean Strategy & DIP-compliant TypeScript with automated rubric checks and runner feedback.",
-    href: "/dojo/refactor",
+    href: "/designdojo/dojo/refactor",
     action: "Open workspace",
     bg: "bg-[#d0f2ff]",
     xp: "+50 XP on pass",

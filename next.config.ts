@@ -7,6 +7,17 @@ const nextConfig: NextConfig = {
       { protocol: "https", hostname: "avatars.githubusercontent.com" },
     ],
   },
+  async redirects() {
+    return [
+      // DesignDojo used to live at the root. Keep old bookmarks and shared board links working.
+      ...["learn", "board", "dojo", "challenges"].map((section) => ({
+        source: `/${section}/:path*`,
+        destination: `/designdojo/${section}/:path*`,
+        permanent: true,
+      })),
+      { source: "/pixelfi", destination: "https://pixel-fi-one.vercel.app/", permanent: false },
+    ];
+  },
   serverExternalPackages: ["@prisma/client", "ioredis"],
   webpack(config) {
     config.resolve.extensionAlias = {

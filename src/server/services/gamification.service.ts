@@ -1,8 +1,9 @@
 import { Prisma, type XpSourceType } from "@prisma/client";
 import { prisma } from "@/lib/db/prisma";
-import { addXp, getLevelProgress, type LevelProgress } from "@/domain/gamification/xp";
+import { addXp, getLevelProgress, XP_REWARDS, type LevelProgress } from "@/domain/gamification/xp";
 import { computeNextStreak, formatLocalDate, getActiveStreak, normalizeTimeZone } from "@/domain/gamification/streak";
 import { evaluateEligibleBadges } from "@/domain/gamification/badges";
+import { ROADMAP_ITEM_IDS } from "@/domain/roadmap/android";
 import { syncLeaderboardAfterXpAward } from "@/server/services/leaderboard.service";
 
 export interface AwardXpInput {
@@ -248,9 +249,40 @@ export async function completeLesson(userId: string, track: "HLD" | "LLD", slug:
   };
 }
 
+/**
+ * Ticks off a ComposeCamp roadmap item and awards its XP the first time only.
+ * Callers must validate itemId against the roadmap.
+ */
+export async function completeRoadmapItem(userId: string, itemId: string): Promise<AwardXpResult> {
+  await prisma.roadmapProgress.upsert({
+    where: { userId_itemId: { userId, itemId } },
+    update: {},
+    create: { userId, itemId },
+  });
+
+  return awardXpOnce({
+    userId,
+    sourceType: "ROADMAP_ITEM_COMPLETE",
+    sourceId: itemId,
+    amount: XP_REWARDS.ROADMAP_ITEM_COMPLETE,
+  });
+}
+
+export async function uncompleteRoadmapItem(userId: string, itemId: string): Promise<void> {
+  await prisma.roadmapProgress.deleteMany({ where: { userId, itemId } });
+}
+
+export async function getCompletedRoadmapItemIds(userId: string): Promise<string[]> {
+  const rows = await prisma.roadmapProgress.findMany({
+    where: { userId, itemId: { in: [...ROADMAP_ITEM_IDS] } },
+    select: { itemId: true },
+  });
+  return rows.map((row) => row.itemId);
+}
+
 export async function getUserProgressSummary(userId: string) {
   const now = new Date();
-  const [user, completedLessons, userBadges, totalLessons] = await Promise.all([
+  const [user, completedLessons, userBadges, totalLessons, completedRoadmapItems] = await Promise.all([
     prisma.user.findUnique({
       where: { id: userId },
       select: {
@@ -283,6 +315,7 @@ export async function getUserProgressSummary(userId: string) {
       orderBy: { earnedAt: "desc" },
     }),
     prisma.lesson.count(),
+    getCompletedRoadmapItemIds(userId),
   ]);
 
   if (!user) return null;
@@ -308,6 +341,8 @@ export async function getUserProgressSummary(userId: string) {
       completedAt: cl.completedAt.toISOString(),
     })),
     totalLessons,
+    completedRoadmapItems,
+    totalRoadmapItems: ROADMAP_ITEM_IDS.length,
     badges: userBadges.map((ub) => ({
       ...ub.badge,
       earnedAt: ub.earnedAt.toISOString(),

@@ -9,8 +9,8 @@ export function Providers({ children }: { children: ReactNode }) {
     <ClerkProvider
       signInUrl="/signin"
       signUpUrl="/signup"
-      signInFallbackRedirectUrl="/learn"
-      signUpFallbackRedirectUrl="/learn"
+      signInFallbackRedirectUrl="/"
+      signUpFallbackRedirectUrl="/"
     >
       <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
         {children}

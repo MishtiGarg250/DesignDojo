@@ -11,12 +11,12 @@ test("Phase 1: sign in, complete lesson for +20 XP, reload, and confirm no doubl
   await page.getByLabel("Email").fill(uniqueEmail);
   await page.getByRole("button", { name: /Sign in as Demo Learner/i }).click();
 
-  await page.waitForURL("**/learn");
+  await page.waitForURL("**/designdojo/learn");
   await expect(page.getByRole("heading", { name: "Learn System Design" })).toBeVisible();
 
   // 2. Open the first HLD lesson
   await page.getByRole("link", { name: /Scaling Basics/i }).click();
-  await page.waitForURL("**/learn/hld/scaling-basics");
+  await page.waitForURL("**/designdojo/learn/hld/scaling-basics");
   await expect(page.getByRole("heading", { name: "Scaling Basics" })).toBeVisible();
   await expect(page.getByText("Remember", { exact: true })).toBeVisible();
 

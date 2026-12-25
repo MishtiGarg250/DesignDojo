@@ -1,5 +1,5 @@
 import path from "node:path";
-import { parseChallenge } from "../../../../packages/challenge-parser/src";
+import { parseChallenge } from "../../../../../packages/challenge-parser/src";
 import ChallengeWorkspace from "@/components/challenges/challenge-workspace";
 
 export const metadata = { title: "Mini E-commerce Challenge" };

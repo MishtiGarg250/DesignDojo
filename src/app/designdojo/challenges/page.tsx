@@ -27,7 +27,7 @@ export default function ChallengesPage() {
               <h3 className="mt-5 text-3xl font-semibold tracking-[-0.035em]">Mini E-commerce Debugging Challenge</h3>
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#141413]/65 sm:text-base">A small MERN application with a few carefully placed bugs. Trace the cart and order flows, find what goes wrong, and make the customer journey work again.</p>
               <div className="mt-6 flex flex-wrap gap-2">{["React", "Express", "MongoDB", "TypeScript"].map((tag) => <span key={tag} className="rounded-lg bg-[#fff7f0] px-2.5 py-1.5 font-mono text-[11px] text-[#141413]/70">{tag}</span>)}</div>
-              <Link href="/challenges/mini-ecommerce" className="dd-btn-dark mt-8 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold">Open challenge <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/designdojo/challenges/mini-ecommerce" className="dd-btn-dark mt-8 inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold">Open challenge <ArrowRight className="h-4 w-4" /></Link>
             </div>
             <div className="flex min-h-[250px] flex-col justify-between border-t border-[#141413]/10 bg-[#ffecdb] p-6 sm:p-9 lg:border-l lg:border-t-0 lg:p-10">
               <div className="flex items-center justify-between"><span className="text-xs font-bold uppercase tracking-[0.1em] text-[#141413]/55">Your workspace</span><Sparkles className="h-4 w-4 text-[#141413]/45" /></div>

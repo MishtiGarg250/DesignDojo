@@ -8,6 +8,7 @@ import "@fontsource/jetbrains-mono/400.css";
 import { ArrowRight } from "lucide-react";
 import "./globals.css";
 import { Providers } from "@/components/providers/app-providers";
+import { PixelPerfectLogo } from "@/components/brand/pixel-perfect-logo";
 import { Navbar } from "@/components/layout/navbar";
 import { TimezoneSync } from "@/components/layout/timezone-sync";
 import { auth } from "@/lib/auth/auth";
@@ -17,12 +18,42 @@ import { calculateLevel } from "@/domain/gamification/xp";
 
 export const metadata: Metadata = {
   title: {
-    default: "DesignDojo — Learn System Design (HLD & LLD)",
-    template: "%s | DesignDojo",
+    default: "Pixel Perfect: system design, Android and personal finance",
+    template: "%s | Pixel Perfect",
   },
   description:
-    "Interactive platform for students and interview-prep learners to master High-Level and Low-Level System Design through lessons, architecture boards, and gamified drills.",
+    "Pixel Perfect is the home of DesignDojo for system design practice, ComposeCamp for learning Android, and PixelFi for tracking your money.",
 };
+
+const FOOTER_COLUMNS = [
+  {
+    title: "Pixel Perfect",
+    links: [
+      { href: "/designdojo", label: "DesignDojo" },
+      { href: "/composecamp", label: "ComposeCamp" },
+      { href: "/pixelfi", label: "PixelFi" },
+      { href: "/leaderboard", label: "Leaderboard" },
+    ],
+  },
+  {
+    title: "Learn",
+    links: [
+      { href: "/designdojo/learn", label: "System design lessons" },
+      { href: "/designdojo/board", label: "HLD board" },
+      { href: "/designdojo/dojo", label: "LLD dojo" },
+      { href: "/designdojo/challenges", label: "Challenges" },
+      { href: "/composecamp/articles", label: "Android articles" },
+    ],
+  },
+  {
+    title: "Account",
+    links: [
+      { href: "/signin", label: "Sign in" },
+      { href: "/signup", label: "Create account" },
+      { href: "/progress", label: "Your progress" },
+    ],
+  },
+];
 
 async function getNavStats() {
   try {
@@ -81,94 +112,55 @@ export default async function RootLayout({ children }: { children: React.ReactNo
               <div className="grid gap-10 lg:grid-cols-[1.05fr_1.4fr] lg:items-start">
                 {/* Floating cream card */}
                 <div className="rounded-[18px] bg-[#fff7f0] p-6 text-[#1f1f1f] shadow-[inset_0_1px_0_rgba(255,255,255,0.85),0_18px_40px_-12px_rgba(0,0,0,0.45)] sm:p-8">
-                  <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#696359]">
-                    Weekly practice
-                  </p>
-                  <h2 className="mt-2 text-2xl font-medium tracking-[-0.02em] text-[#141413]">
-                    Join the DesignDojo journal
+                  <PixelPerfectLogo className="h-12 w-12" outline={12} />
+                  <h2 className="mt-4 text-2xl font-medium tracking-[-0.02em] text-[#141413]">
+                    One account for DesignDojo and ComposeCamp
                   </h2>
-                  <p className="mt-2 text-sm leading-relaxed text-[#696359]">
-                    One real-world architecture breakdown, one LLD pattern drill, and one interview
-                    rubric—every week.
+                  <p className="mt-2 text-sm leading-relaxed text-[#5e5851]">
+                    Lessons, drills and roadmap steps all add to the same XP, level and daily streak.
                   </p>
                   <div className="mt-5 flex flex-col gap-2 sm:flex-row">
                     <Link
                       href="/signup"
                       className="dd-btn-dark inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-sm font-semibold"
                     >
-                      Start learning free <ArrowRight className="h-4 w-4" aria-hidden="true" />
+                      Create account <ArrowRight className="h-4 w-4" aria-hidden="true" />
                     </Link>
                     <Link
-                      href="/learn"
+                      href="/progress"
                       className="dd-btn-pill inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold"
                     >
-                      Browse tracks
+                      Your progress
                     </Link>
                   </div>
                 </div>
 
                 {/* Directory columns */}
-                <div className="flex flex-col justify-between gap-8">
-                  <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#fff7f0]/45">
-                        Product
+                <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
+                  {FOOTER_COLUMNS.map((column) => (
+                    <div key={column.title}>
+                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#fff7f0]/60">
+                        {column.title}
                       </p>
                       <ul className="mt-4 space-y-2.5 text-[15px] text-[#fff7f0]/80">
-                        <li><Link href="/learn" className="hover:text-white">Learn Tracks</Link></li>
-                        <li><Link href="/board" className="hover:text-white">HLD Board</Link></li>
-                        <li><Link href="/dojo" className="hover:text-white">LLD Dojo</Link></li>
-                        <li><Link href="/leaderboard" className="hover:text-white">Leaderboard</Link></li>
+                        {column.links.map((link) => (
+                          <li key={link.label}>
+                            {link.href === "/pixelfi" ? (
+                              <a href={link.href} className="hover:text-white">{link.label}</a>
+                            ) : (
+                              <Link href={link.href} className="hover:text-white">{link.label}</Link>
+                            )}
+                          </li>
+                        ))}
                       </ul>
                     </div>
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#fff7f0]/45">
-                        Tracks
-                      </p>
-                      <ul className="mt-4 space-y-2.5 text-[15px] text-[#fff7f0]/80">
-                        <li><Link href="/learn" className="hover:text-white">High-Level Design</Link></li>
-                        <li><Link href="/learn" className="hover:text-white">Low-Level Design</Link></li>
-                        <li><Link href="/progress" className="hover:text-white">Your Progress</Link></li>
-                      </ul>
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-bold uppercase tracking-[0.1em] text-[#fff7f0]/45">
-                        Account
-                      </p>
-                      <ul className="mt-4 space-y-2.5 text-[15px] text-[#fff7f0]/80">
-                        <li><Link href="/signin" className="hover:text-white">Sign in</Link></li>
-                        <li><Link href="/signup" className="hover:text-white">Create account</Link></li>
-                      </ul>
-                    </div>
-                  </div>
-
-                  <Link
-                    href="/board"
-                    className="group flex w-full items-center justify-between rounded-xl bg-[#fff7f0] px-5 py-3.5 text-sm font-semibold text-[#141413] transition-colors hover:bg-white"
-                  >
-                    <span className="flex items-center gap-2.5">
-                      <span className="inline-flex rounded-md bg-[#c3f2d0] px-2 py-0.5 text-[11px] font-bold uppercase tracking-[0.06em] text-[#141413]">
-                        Free
-                      </span>
-                      Open the interactive HLD architecture board
-                    </span>
-                    <ArrowRight
-                      className="h-4 w-4 transition-transform group-hover:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </Link>
+                  ))}
                 </div>
               </div>
 
-              <div className="mt-12 flex flex-col items-start justify-between gap-4 border-t border-[#fff7f0]/15 pt-6 text-xs text-[#fff7f0]/60 sm:flex-row sm:items-center">
-                <p>
-                  <span className="mr-2 rounded-full bg-[#c3f2d0] px-2.5 py-0.5 font-semibold text-[#141413]">
-                    DesignDojo
-                  </span>
-                  Learn → Draw → Drill → Earn XP
-                </p>
-                <p>© {new Date().getFullYear()} DesignDojo. Built for system design mastery.</p>
-              </div>
+              <p className="mt-12 border-t border-[#fff7f0]/15 pt-6 text-xs text-[#fff7f0]/60">
+                © {new Date().getFullYear()} Pixel Perfect
+              </p>
             </footer>
           </div>
         </Providers>

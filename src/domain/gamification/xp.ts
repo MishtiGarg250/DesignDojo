@@ -9,6 +9,7 @@ export const XP_REWARDS = {
   DRILL_COMPLETE: 30,
   REFACTOR_PASS: 50,
   BOARD_REVIEW_PASS: 25,
+  ROADMAP_ITEM_COMPLETE: 5,
 } as const;
 
 export const XP_PER_LEVEL = 100;

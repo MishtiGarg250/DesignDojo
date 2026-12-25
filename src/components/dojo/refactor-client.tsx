@@ -46,7 +46,7 @@ export function RefactorClient({ slug, title, prompt, xpReward, starterCode }: R
     <div className="mx-auto max-w-6xl space-y-6 px-5 py-10 sm:px-8 sm:py-12">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
-          href="/dojo"
+          href="/designdojo/dojo"
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5e5851] hover:text-[#141413]"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Dojo

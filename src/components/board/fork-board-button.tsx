@@ -16,7 +16,7 @@ export function ForkBoardButton({
 
   async function handleFork() {
     if (!isAuthenticated) {
-      router.push(`/signin?callbackUrl=/board/share/${shareSlug}`);
+      router.push(`/signin?redirect_url=/designdojo/board/share/${shareSlug}`);
       return;
     }
     setLoading(true);
@@ -24,7 +24,7 @@ export function ForkBoardButton({
       const res = await fetch(`/api/boards/share/${shareSlug}/fork`, { method: "POST" });
       const json = (await res.json()) as { data?: { id: string } };
       if (res.ok && json.data) {
-        router.push(`/board/${json.data.id}`);
+        router.push(`/designdojo/board/${json.data.id}`);
         return;
       }
       setLoading(false);

@@ -26,9 +26,9 @@ export function ShareDialog({
 
   const shareUrl =
     typeof window !== "undefined" && shareSlug
-      ? `${window.location.origin}/board/share/${shareSlug}`
+      ? `${window.location.origin}/designdojo/board/share/${shareSlug}`
       : shareSlug
-      ? `/board/share/${shareSlug}`
+      ? `/designdojo/board/share/${shareSlug}`
       : "";
 
   async function togglePublic() {
@@ -141,7 +141,7 @@ export function ShareDialog({
               </button>
             </div>
             <a
-              href={`/board/share/${shareSlug}`}
+              href={`/designdojo/board/share/${shareSlug}`}
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-accent hover:underline"
             >
               Open shared view

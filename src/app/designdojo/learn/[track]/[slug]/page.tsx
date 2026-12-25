@@ -67,7 +67,7 @@ export default async function LessonDetailPage({ params }: LessonPageProps) {
   return (
     <article className="mx-auto max-w-3xl space-y-6 px-5 py-10 sm:px-8 sm:py-12">
       <Link
-        href="/learn"
+        href="/designdojo/learn"
         className="inline-flex items-center gap-1.5 text-sm font-medium text-fg-muted transition-colors hover:text-fg"
       >
         <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -115,7 +115,7 @@ export default async function LessonDetailPage({ params }: LessonPageProps) {
       >
         {prevLesson ? (
           <Link
-            href={`/learn/${parsedTrack.data}/${prevLesson.slug}`}
+            href={`/designdojo/learn/${parsedTrack.data}/${prevLesson.slug}`}
             className="inline-flex items-center gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-fg transition-colors hover:border-accent"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -126,7 +126,7 @@ export default async function LessonDetailPage({ params }: LessonPageProps) {
         )}
         {nextLesson && (
           <Link
-            href={`/learn/${parsedTrack.data}/${nextLesson.slug}`}
+            href={`/designdojo/learn/${parsedTrack.data}/${nextLesson.slug}`}
             className="inline-flex items-center justify-end gap-2 rounded-lg border border-border bg-surface px-4 py-2.5 text-sm font-medium text-fg transition-colors hover:border-accent"
           >
             {nextLesson.title}

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Award, CheckCircle2, Flame, Sparkles } from "lucide-react";
+import { Award, CheckCircle2, Flame, Smartphone, Sparkles } from "lucide-react";
 import { auth } from "@/lib/auth/auth";
 import { BADGE_CATALOG } from "@/domain/gamification/badges";
 import { getUserProgressSummary } from "@/server/services/gamification.service";
@@ -15,12 +15,12 @@ export const dynamic = "force-dynamic";
 export default async function ProgressPage() {
   const session = await auth();
   if (!session?.user?.id) {
-    redirect("/signin?callbackUrl=/progress");
+    redirect("/signin?redirect_url=/progress");
   }
 
   const summary = await getUserProgressSummary(session.user.id);
   if (!summary) {
-    redirect("/signin?callbackUrl=/progress");
+    redirect("/signin?redirect_url=/progress");
   }
 
   const earnedKeys = new Set(summary.badges.map((b) => b.key));
@@ -30,11 +30,11 @@ export default async function ProgressPage() {
       <header className="space-y-1">
         <h1 className="text-3xl font-extrabold tracking-tight text-fg">Your Progress</h1>
         <p className="text-sm text-fg-muted">
-          Signed in as {summary.user.name ?? summary.user.email} Â· Timezone: {summary.user.timezone}
+          Signed in as {summary.user.name ?? summary.user.email} · Timezone: {summary.user.timezone}
         </p>
       </header>
 
-      <section className="grid gap-4 sm:grid-cols-3">
+      <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="space-y-3 rounded-xl border border-border bg-surface p-5">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-accent">
             <Sparkles className="h-4 w-4" aria-hidden="true" />
@@ -76,13 +76,26 @@ export default async function ProgressPage() {
         <div className="space-y-2 rounded-xl border border-border bg-surface p-5">
           <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-success">
             <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-            Lessons Completed
+            DesignDojo lessons
           </div>
           <p className="text-3xl font-extrabold text-fg">
             {summary.completedLessons.length} / {summary.totalLessons}
           </p>
-          <Link href="/learn" className="inline-block text-xs font-semibold text-accent hover:underline">
-            Continue learning â†’
+          <Link href="/designdojo/learn" className="inline-block text-xs font-semibold text-accent hover:underline">
+            Continue learning →
+          </Link>
+        </div>
+
+        <div className="space-y-2 rounded-xl border border-border bg-surface p-5">
+          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-success">
+            <Smartphone className="h-4 w-4" aria-hidden="true" />
+            ComposeCamp steps
+          </div>
+          <p className="text-3xl font-extrabold text-fg">
+            {summary.completedRoadmapItems.length} / {summary.totalRoadmapItems}
+          </p>
+          <Link href="/composecamp" className="inline-block text-xs font-semibold text-accent hover:underline">
+            Open the roadmap →
           </Link>
         </div>
       </section>

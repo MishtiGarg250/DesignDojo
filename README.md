@@ -1,4 +1,16 @@
-# DesignDojo
+# Pixel Perfect
+
+Pixel Perfect is the parent site for three services:
+
+| Service | Path | What it is |
+|---|---|---|
+| DesignDojo | `/designdojo` | System design lessons, architecture board, drills and challenges |
+| ComposeCamp | `/composecamp` | Android roadmap and articles |
+| PixelFi | `/pixelfi` | Redirects to the separate PixelFi app (set in `next.config.ts`) |
+
+DesignDojo and ComposeCamp share one account, XP total, streak and leaderboard. DesignDojo's old root URLs (`/learn`, `/board`, `/dojo`, `/challenges`) redirect to `/designdojo/...`.
+
+## DesignDojo
 
 DesignDojo is a practice platform for High-Level Design (HLD) and Low-Level Design (LLD). It combines short lessons, an interactive architecture board, coding and design drills, and progress tracking.
 
@@ -20,6 +32,7 @@ DesignDojo is a practice platform for High-Level Design (HLD) and Low-Level Desi
 - HLD and LLD learning tracks with lesson completion and XP
 - Architecture board with system components, notes, templates, saving, sharing, and design review
 - LLD quizzes, class design drills, and refactoring challenges
+- ComposeCamp Android roadmap with saved progress and 5 XP per step, awarded once
 - Progress, streaks, badges, and leaderboard
 - Clerk sign-in and sign-up at `/signin` and `/signup`; the sign-up form uses the app's light color palette
 
@@ -54,11 +67,12 @@ npm run db:studio    # Open Prisma Studio
 ## Project layout
 
 ```text
-content/lessons/     MDX lesson content
+content/lessons/     DesignDojo MDX lessons
+content/articles/    ComposeCamp MDX articles
 prisma/              Schema, migrations, and seed data
 src/app/             Next.js routes and API handlers
 src/components/      Shared UI and feature components
-src/domain/          Board, dojo, and gamification logic
+src/domain/          Board, dojo, roadmap, and gamification logic
 src/lib/             Auth and infrastructure helpers
 src/server/services/ Server-side application services
 tests/               Unit and end-to-end tests

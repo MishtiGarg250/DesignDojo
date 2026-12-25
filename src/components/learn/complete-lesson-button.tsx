@@ -34,7 +34,7 @@ export function CompleteLessonButton({
           <p className="text-sm text-fg-muted">Sign in to mark this lesson complete and track your streak.</p>
         </div>
         <Link
-          href={`/signin?callbackUrl=/learn/${track}/${slug}`}
+          href={`/signin?redirect_url=/designdojo/learn/${track}/${slug}`}
           className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-accent px-4 py-2.5 text-sm font-semibold text-accent-fg transition-colors hover:bg-accent-hover"
         >
           Sign in to Complete

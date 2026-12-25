@@ -19,7 +19,7 @@ export default async function BoardEditorPage({
   const { id } = await params;
 
   if (!session?.user?.id) {
-    redirect(`/signin?callbackUrl=/board/${id}`);
+    redirect(`/signin?redirect_url=/designdojo/board/${id}`);
   }
 
   const board = await getOwnedBoard(id, session.user.id);

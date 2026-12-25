@@ -353,7 +353,7 @@ function BoardCanvasInner({
       <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border bg-surface p-3">
         <div className="flex min-w-0 flex-1 items-center gap-2">
           <Link
-            href="/board"
+            href="/designdojo/board"
             aria-label="Back to boards"
             className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-bg text-fg-muted hover:text-fg"
           >

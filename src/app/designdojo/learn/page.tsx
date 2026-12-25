@@ -51,7 +51,7 @@ function LessonGrid({
           return (
             <Link
               key={`${lesson.track}:${lesson.slug}`}
-              href={`/learn/${trackSlug}/${lesson.slug}`}
+              href={`/designdojo/learn/${trackSlug}/${lesson.slug}`}
               className={`group flex flex-col justify-between gap-3 rounded-xl border p-4 transition-colors hover:border-accent ${
                 isCompleted ? "border-success/40 bg-success/5" : "border-border bg-surface"
               }`}

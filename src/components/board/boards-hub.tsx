@@ -38,7 +38,7 @@ export function BoardsHub({ templates, initialBoards, isAuthenticated }: BoardsH
 
   async function handleCreate(templateKey?: string) {
     if (!isAuthenticated) {
-      router.push("/signin?callbackUrl=/board");
+      router.push("/signin?redirect_url=/designdojo/board");
       return;
     }
 
@@ -56,7 +56,7 @@ export function BoardsHub({ templates, initialBoards, isAuthenticated }: BoardsH
         setCreating(null);
         return;
       }
-      router.push(`/board/${json.data.id}`);
+      router.push(`/designdojo/board/${json.data.id}`);
     } catch {
       setError("Network error while creating board.");
       setCreating(null);
@@ -153,7 +153,7 @@ export function BoardsHub({ templates, initialBoards, isAuthenticated }: BoardsH
               bonus.
             </p>
             <Link
-              href="/signin?callbackUrl=/board"
+              href="/signin?redirect_url=/designdojo/board"
               className="mt-3 inline-flex rounded-lg bg-accent px-4 py-2 text-sm font-semibold text-accent-fg hover:bg-accent-hover"
             >
               Sign in
@@ -173,7 +173,7 @@ export function BoardsHub({ templates, initialBoards, isAuthenticated }: BoardsH
                 <div className="space-y-1">
                   <div className="flex items-center justify-between gap-2">
                     <Link
-                      href={`/board/${board.id}`}
+                      href={`/designdojo/board/${board.id}`}
                       className="truncate text-base font-bold text-fg hover:text-accent"
                     >
                       {board.title}
@@ -194,7 +194,7 @@ export function BoardsHub({ templates, initialBoards, isAuthenticated }: BoardsH
                 </div>
                 <div className="flex items-center justify-between gap-2 border-t border-border pt-2.5">
                   <Link
-                    href={`/board/${board.id}`}
+                    href={`/designdojo/board/${board.id}`}
                     className="text-xs font-semibold text-accent hover:underline"
                   >
                     Open board →
